@@ -11,3 +11,6 @@ __pycache__/
 
 # 预学/测试沙盒（程序运行产物，不进仓库）
 week07/test_mini1/
+
+# 程序运行生成的数据文件
+scores.json
