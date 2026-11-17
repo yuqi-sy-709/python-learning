@@ -17,5 +17,5 @@ for f in file:
         try:
             f.rename(new_path)
             print(f"已重命名")
-        except FileExistError:
+        except FileExistsError:
             print(f"目标文件{new_name}已存在")
