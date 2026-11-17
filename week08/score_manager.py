@@ -10,9 +10,14 @@ else:
     students = []
 
 def add_student():
-    name=input("请输入姓名：")
-    score=int(input("请输入成绩："))
-    students.append({'name':name,'score':score})
+    name = input("请输入姓名：") # 用 while True 循环，直到用户输入合法数字才跳出
+    while True:
+        try:
+            score = int(input("请输入成绩："))
+            break   # 走到这里说明 int() 成功了，跳出循环
+        except ValueError:
+            print("❌ 成绩必须是整数，请重新输入")
+    students.append({'name': name, 'score': score})
     print(f"{name} {score} 已添加")
 
 def delete_student():
@@ -28,7 +33,12 @@ def update_score():
     name=input("请输入要修改的名字：")
     for s in students:
         if s['name']==name:
-            new_score=int(input("请输入新的成绩："))
+            while True:
+                try:
+                    new_score = int(input("请输入新的成绩："))
+                    break
+                except ValueError:
+                    print("❌ 成绩必须是整数，请重新输入")
             s['score']=new_score
             print(f"{name} 已修改为 {new_score}")
             return
