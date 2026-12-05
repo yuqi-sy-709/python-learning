@@ -11,3 +11,21 @@ def permute(arr, start):
 permute(['a', 'b', 'c'], 0)
 print(result)
 print("共", len(result), "种")
+
+def permute_iter(arr):
+    result = []
+    stack = [(arr[:], 0)]          # 待办任务单：当前数组 + 下一个要定谁
+    while stack:
+        cur, start = stack.pop()
+        print("弹出：", cur, "start =", start)
+        if start == len(cur):      # 出口：所有位置都定了
+            result.append(cur)
+            continue
+        for j in range(start, len(cur)):
+            nxt = cur[:]                                 
+            nxt[start], nxt[j] = nxt[j], nxt[start]       
+            stack.append((nxt, start + 1))                
+                    
+    return result
+
+print(sorted(map(str, permute_iter(['a','b','c']))) == sorted(map(str, result)))
