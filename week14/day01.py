@@ -34,20 +34,36 @@ def inorder(root, res=None):
     return res
 
 
-# 逐个插入：[50, 30, 70, 20, 40, 60, 80]
+def delete(root, val):
+    if root is None:
+        return None
+    if val < root.val:
+        root.left = delete(root.left, val)
+    elif val > root.val:
+        root.right = delete(root.right, val)
+    else:
+        # 找到目标节点
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+        else:
+            # 左右都不为空：取右子树最小节点
+            cur = root.right
+            while cur.left:
+                cur = cur.left
+            root.val = cur.val
+            root.right = delete(root.right, cur.val)
+    return root
+
+
+# 重建干净的树，执行题目新测试
 root = None
 for v in [50, 30, 70, 20, 40, 60, 80]:
     root = insert(root, v)
 
-print(inorder(root))  # 输出 [20, 30, 40, 50, 60, 70, 80]
-node = search(root, 60)
-if node:
-    print(node.val)
-else:
-    print("没找到")
+root = delete(root, 50)
+print(inorder(root))   # [20, 30, 40, 60, 70, 80]
 
-node = search(root, 65)
-if node:
-    print(node.val)
-else:
-    print("没找到")
+root = delete(root, 30)
+print(inorder(root))   # [20, 40, 60, 70, 80]
